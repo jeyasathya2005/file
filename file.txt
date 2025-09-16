@@ -1,0 +1,391 @@
+1) To-Do List
+
+HTML
+
+<!DOCTYPE html>
+<html>
+<body>
+<h2>To-Do List</h2>
+<form action="TodoServlet" method="post">
+  Task: <input type="text" name="task"/>
+  <input type="submit" value="Add"/>
+</form>
+</body>
+</html>
+
+
+Java (Servlet-like)
+
+import java.util.*;
+public class TodoApp {
+  static List<String> todos = new ArrayList<>();
+  public static void main(String[] args) {
+    todos.add("Sample Task");
+    for(String t: todos) {
+      System.out.println(t);
+    }
+  }
+}
+
+2) Calculator
+
+HTML
+
+<form action="CalcServlet" method="post">
+  <input type="number" name="a"/> +
+  <input type="number" name="b"/>
+  <input type="submit" value="Calculate"/>
+</form>
+
+
+Java
+
+public class Calculator {
+  public static void main(String[] args) {
+    int a=10, b=5;
+    System.out.println("Sum = " + (a+b));
+  }
+}
+
+3) Quiz App
+
+HTML
+
+<form action="QuizServlet" method="post">
+  2+2 = ? <br>
+  <input type="radio" name="q1" value="3"/>3
+  <input type="radio" name="q1" value="4"/>4
+  <input type="submit" value="Submit"/>
+</form>
+
+
+Java
+
+public class Quiz {
+  public static void main(String[] args) {
+    String ans="4";
+    if(ans.equals("4")) System.out.println("Correct!");
+    else System.out.println("Wrong!");
+  }
+}
+
+4) Notes App
+
+HTML
+
+<textarea name="note"></textarea>
+<button>Save</button>
+
+
+Java
+
+import java.util.*;
+public class NotesApp {
+  public static void main(String[] args) {
+    List<String> notes=new ArrayList<>();
+    notes.add("First Note");
+    for(String n:notes) System.out.println(n);
+  }
+}
+
+5) Timer
+
+HTML
+
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+<script>
+function start(){ console.log("Timer started"); }
+function stop(){ console.log("Timer stopped"); }
+</script>
+
+
+Java
+
+public class TimerApp {
+  public static void main(String[] args) throws InterruptedException {
+    System.out.println("Timer start");
+    Thread.sleep(2000);
+    System.out.println("Timer stop");
+  }
+}
+
+6) Expense Tracker
+
+HTML
+
+<form>
+  Title: <input name="title"/>
+  Amount: <input name="amount"/>
+</form>
+
+
+Java
+
+class Expense {
+  String title; double amount;
+  Expense(String t,double a){title=t;amount=a;}
+}
+public class ExpenseApp {
+  public static void main(String[] args) {
+    Expense e=new Expense("Lunch",100);
+    System.out.println(e.title+" - "+e.amount);
+  }
+}
+
+7) Contact Book
+
+HTML
+
+<form>
+  Name:<input name="name"/> Phone:<input name="phone"/>
+</form>
+
+
+Java
+
+class Contact {
+  String name,phone;
+  Contact(String n,String p){name=n;phone=p;}
+}
+public class ContactApp {
+  public static void main(String[] args){
+    Contact c=new Contact("John","12345");
+    System.out.println(c.name+" : "+c.phone);
+  }
+}
+
+8) BMI Calculator
+
+HTML
+
+<form>
+  Weight(kg): <input name="w"/>
+  Height(cm): <input name="h"/>
+</form>
+
+
+Java
+
+public class BMI {
+  public static void main(String[] args){
+    double w=70, h=170;
+    double bmi=w/Math.pow(h/100,2);
+    System.out.println("BMI="+bmi);
+  }
+}
+
+9) News App
+
+HTML
+
+<div>News Headlines</div>
+
+
+Java
+
+public class NewsApp {
+  public static void main(String[] args){
+    System.out.println("Breaking News: Java Example Ready!");
+  }
+}
+
+10) Dictionary
+
+HTML
+
+<form>
+  Word: <input name="word"/>
+</form>
+
+
+Java
+
+import java.util.*;
+public class Dict {
+  public static void main(String[] args){
+    Map<String,String> dict=new HashMap<>();
+    dict.put("java","A programming language");
+    System.out.println(dict.get("java"));
+  }
+}
+
+11) Currency Converter
+
+HTML
+
+<form>
+  Amount: <input name="amt"/> USD→INR
+</form>
+
+
+Java
+
+public class Currency {
+  public static void main(String[] args){
+    double usd=10; double inr=usd*83;
+    System.out.println("INR = "+inr);
+  }
+}
+
+12) Recipe Finder
+
+HTML
+
+<form>
+  Search Recipe: <input name="q"/>
+</form>
+
+
+Java
+
+public class Recipe {
+  public static void main(String[] args){
+    System.out.println("Recipe: Tomato Soup");
+  }
+}
+
+13) Book Finder
+
+HTML
+
+<form>
+  Search Book: <input name="q"/>
+</form>
+
+
+Java
+
+public class BookFinder {
+  public static void main(String[] args){
+    System.out.println("Book: Java Complete Reference");
+  }
+}
+
+14) Form Validation (Login)
+
+HTML
+
+<form>
+  User: <input name="user"/>
+  Pass: <input type="password" name="pass"/>
+</form>
+
+
+Java
+
+public class Login {
+  public static void main(String[] args){
+    String u="admin", p="123";
+    if(u.equals("admin") && p.equals("123")) System.out.println("Login success");
+  }
+}
+
+15) Dark/Light Theme
+
+HTML
+
+<button onclick="document.body.style.background='black';">Dark</button>
+<button onclick="document.body.style.background='white';">Light</button>
+
+
+Java
+
+public class Theme {
+  public static void main(String[] args){
+    System.out.println("Switch themes via HTML/JS");
+  }
+}
+
+16) Counter
+
+HTML
+
+<button onclick="inc()">+</button>
+<button onclick="dec()">-</button>
+<script>
+let c=0;function inc(){c++;console.log(c);}
+function dec(){c--;console.log(c);}
+</script>
+
+
+Java
+
+public class Counter {
+  public static void main(String[] args){
+    int c=0; c++; System.out.println(c);
+  }
+}
+
+17) Age Calculator
+
+HTML
+
+<form>
+  Birth Year: <input name="year"/>
+</form>
+
+
+Java
+
+import java.time.*;
+public class Age {
+  public static void main(String[] args){
+    int year=2000;
+    int age=LocalDate.now().getYear()-year;
+    System.out.println("Age="+age);
+  }
+}
+
+18) Calendar Picker
+
+HTML
+
+<input type="date"/>
+
+
+Java
+
+public class CalendarPick {
+  public static void main(String[] args){
+    System.out.println("Selected date: 2025-09-16");
+  }
+}
+
+19) Discount Calculator
+
+HTML
+
+<form>
+  Price:<input name="p"/> Discount%:<input name="d"/>
+</form>
+
+
+Java
+
+public class Discount {
+  public static void main(String[] args){
+    double price=200, disc=10;
+    double finalP=price-(price*disc/100);
+    System.out.println("Final Price="+finalP);
+  }
+}
+
+20) Shopping Bill Calculator
+
+HTML
+
+<form>
+  Item: <input name="item"/> Price:<input name="price"/> Qty:<input name="q"/>
+</form>
+
+
+Java
+
+public class Bill {
+  public static void main(String[] args){
+    double price=50; int qty=3;
+    double total=price*qty;
+    System.out.println("Bill = "+total);
+  }
+}
